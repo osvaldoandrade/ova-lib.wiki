@@ -1,4 +1,4 @@
-## Table of Contents
+## Table of contents
 - [Architecture](docs/architecture.md)
 - [API & Conventions](docs/api.md)
 - [Containers](docs/containers.md)
