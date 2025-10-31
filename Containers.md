@@ -27,11 +27,11 @@ This chapter details lists, queues, heaps, stacks. For maps and hashing details,
 
 ## Queues
 
-### FIFO (Linked)
+### FIFO
 - **Ops:** `enqueue` at `rear`, `dequeue` from `front`, both O(1).  
 - **Reinit:** reset pointers and length; nodes freed at destroy.
 
-### Priority Queue (Heap-Backed)
+### Priority Queue
 - **Ops:** `enqueue` → heap `put` (O(log n)); `dequeue` → heap `pop` (O(log n)); `size` O(1).  
 - **Behavior:** comparator defines priority; see heap chapter.
 
@@ -43,7 +43,7 @@ This chapter details lists, queues, heaps, stacks. For maps and hashing details,
 - **Space:** O(n).  
 - **Notes:** excellent constants, branch-predictable `sift` loops.
 
-### Fibonacci Heap (partial)
+### Fibonacci Heap
 - **Layout:** circular doubly linked root list; nodes carry `degree`, `parent`, `child`, `mark`.  
 - **Ops:** `insert` amortized O(1); `pop_min` O(log n) via consolidation array `A[45]` (sufficient for realistic n).  
 - **Not yet:** `decrease_key`, cascading cuts (API reserved).  
