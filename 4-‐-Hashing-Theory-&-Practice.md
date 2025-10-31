@@ -1,6 +1,6 @@
 This section explains collision behavior, function choices, seeding, and load-factor effects. The map implementation uses separate chaining; see section 5 for structural details.
 
-## Collision Mathematics (Separate Chaining)
+## Collision Mathematics
 
 Let `m` be bucket count and `n` be keys; load factor `α = n/m`. Under the simple uniform hashing assumption (SUHA), chain length distribution is approximately Poisson with mean `α`.  
 - **Expected successful lookup cost:** `1 + α/2` probes (pointer traversals).  
