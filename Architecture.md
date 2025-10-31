@@ -17,14 +17,14 @@ CMakeLists.txt      // Shared + static builds, install rules
 
 Every user-facing type (e.g., `list`, `heap`, `queue`, `map`, `matrix`, `solver`, `lp_problem`) is an *incomplete type* in headers. Factories allocate a private `impl`, then return a pointer to a small public record that holds a vtable (a set of function pointers).
 
-**Benefits.**  
+**Benefits**  
 - ABI stability: implementations evolve while signatures stay fixed.  
 - Strategy injection: enum selects a concrete strategy (e.g., `ARRAY_LIST` vs `LINKED_LIST`).  
 - Testability: alternative, instrumented implementations can be injected in tests.
 
 **Costs.** One extra indirection per call; negligible compared with container operations and solver pivots.
 
-## Build Topology (CMake ≥ 3.10, C11)
+## Build Topology
 
 - Position-independent code for shared builds.
 - Static and shared artifacts from same sources.
