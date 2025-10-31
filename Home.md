@@ -1,7 +1,7 @@
 Welcome to the ova-lib wiki!
 
 ## Table of Contents
-- [Architecture](wiki/architecture.md)
+- [Architecture](wiki/architecture)
 - [API & Conventions](docs/api.md)
 - [Containers](docs/containers.md)
 - [Hashing Theory & Practice](docs/hashing.md)
