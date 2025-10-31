@@ -2,8 +2,8 @@ Welcome to the ova-lib wiki!
 
 ## Table of Contents
 - [Architecture](wiki/architecture)
-- [API & Conventions](docs/api.md)
-- [Containers](docs/containers.md)
+- [API & Conventions](wiki/Public-API-&-Conventions)
+- [Containers](wiki/Containers)
 - [Hashing Theory & Practice](docs/hashing.md)
 - [Hash Map Implementation](docs/map.md)
 - [Sorting Algorithms](docs/sorting.md)
