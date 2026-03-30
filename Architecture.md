@@ -1,11 +1,9 @@
 # Architecture
 
-The current library uses 2 public interface shapes. Some modules are opaque handles with free functions. Others expose public structs with method pointers and, in some cases, public fields.
+ova-lib usa 2 formas públicas de interface. Uma parte da API usa tipos opacos e funções livres. Outra parte expõe `struct`s públicas com campos e ponteiros de função. O ponto importante é factual: a árvore atual não segue um único padrão.
 
-That split matters because older notes described the whole library as opaque-handle based. The shipped headers do not support that claim.
+Os módulos `graph`, `tree`, `set`, `trie` e `bloom_filter` usam tipos opacos. Os módulos `list`, `queue`, `heap`, `stack`, `matrix`, `vector`, `map`, `solver` e `lp_problem` expõem estrutura pública.
 
-Read the full architecture page here:
+O repositório é dividido em 5 áreas. `include/` define a superfície pública. `src/` contém a implementação. `test/` contém programas pequenos por módulo. `docs/` contém a narrativa longa no repositório principal. Este wiki agora espelha a navegação para leitura contínua.
 
-- [docs/architecture.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/architecture.md)
-
-If you need the concrete source layout, move from that page into `include/`, `src/`, and `test/` in the main repo.
+Para regras de uso e posse de memória, continue em [[API-Conventions|API Conventions]]. Para o recorte por módulo, siga para [[Containers|Containers]], [[Graphs|Graphs]] ou [[Matrix-and-Vector-Operations|Matrix and Vector Operations]].

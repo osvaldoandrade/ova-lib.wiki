@@ -1,27 +1,26 @@
 # ova-lib Wiki
 
-The wiki is the short path into the repo docs. The repo owns the full manual. The wiki keeps 5 orientation pages and stable links into `README.md` and `docs/`.
+Este wiki volta a ser autônomo. A navegação principal usa páginas do próprio wiki, com links nativos de wiki, para manter a leitura em `.../wiki/...` e evitar abrir arquivos Markdown fora dele.
 
-## Start Here
+## Mapa
 
-- [Getting Started](Getting-Started.md)
-- [Architecture](Architecture.md)
-- [API Conventions](API-Conventions.md)
-- [Containers](Containers.md)
-- [Hashing and Maps](Hashing-and-Maps.md)
+- [[Getting-Started|Getting Started]]
+- [[Architecture|Architecture]]
+- [[API-Conventions|API Conventions]]
+- [[Usage-Guide|Usage Guide]]
+- [[Containers|Containers]]
+- [[Hashing-and-Maps|Hashing and Maps]]
+- [[Graphs|Graphs]]
+- [[Matrix-and-Vector-Operations|Matrix and Vector Operations]]
+- [[Simplex-Solver|Simplex Solver]]
+- [[Sorting-Helpers|Sorting Helpers]]
+- [[Balanced-Trees|Balanced Trees]]
+- [[Trie|Trie]]
+- [[Set|Set]]
+- [[Bloom-Filter|Bloom Filter]]
+- [[Performance-Notes|Performance Notes]]
+- [[Documentation-Review|Documentation Review]]
 
-## Canonical Docs in the Main Repo
+## Leitura
 
-- [README](https://github.com/osvaldoandrade/ova-lib/blob/main/README.md)
-- [Architecture overview](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/architecture.md)
-- [Usage guide](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/best-practices.md)
-- [Containers, heaps, maps, and deque](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/containers.md)
-- [Graphs](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/graph.md)
-- [Matrix and vector operations](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/matrix.md)
-- [Simplex solver](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/solver-simplex.md)
-- [Balanced trees](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trees.md)
-- [Trie](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trie.md)
-- [Set](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/set.md)
-- [Bloom filter](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/bloom_filter.md)
-- [Performance notes](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/benchmarks.md)
-- [Documentation review, 2026-03-29](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/recommendations.md)
+Comece em [[Getting-Started|Getting Started]]. Se a dúvida for estrutural, siga para [[Architecture|Architecture]]. Se a dúvida for de uso, o caminho curto é [[Usage-Guide|Usage Guide]] e depois a página do módulo.

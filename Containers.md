@@ -1,21 +1,15 @@
 # Containers
 
-The container layer is split across 4 families.
+O conjunto linear da biblioteca cobre `list`, `queue`, `stack`, `heap`, `map` e `deque`. Eles não são iguais em forma de API, mas compartilham o mesmo modelo de payload: o chamador mantém a posse do dado.
 
-`list`, `queue`, `stack`, and `deque` cover linear access patterns.
+`create_list` seleciona 3 implementações. `ARRAY_LIST` serve leitura indexada. `LINKED_LIST` evita deslocamento de array, mas paga travessia por índice. `SORTED_LIST` mantém ordem em toda inserção e exige comparador.
 
-`heap` covers priority access patterns.
+`create_queue` seleciona fila FIFO ligada ou fila de prioridade baseada em heap binário. O caminho de prioridade usa o comparador para decidir quem sai primeiro.
 
-`map`, `set`, `tree`, and `trie` cover keyed lookup.
+`create_stack` seleciona pilha sobre lista array ou lista ligada. `create_deque` usa buffer circular com crescimento geométrico.
 
-`bloom_filter` covers approximate membership checks.
+O módulo `heap` oferece heap binário e heap de Fibonacci. O binário serve o caso comum. O de Fibonacci faz sentido quando `decrease_key` entra no fluxo.
 
-The shortest reading order is:
+O módulo `map` usa encadeamento separado e escolhe entre `HASH_MAP` e `HASH_TABLE`. O primeiro é simples. O segundo adiciona um mutex.
 
-- [docs/containers.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/containers.md)
-- [docs/trees.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trees.md)
-- [docs/trie.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trie.md)
-- [docs/set.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/set.md)
-- [docs/bloom_filter.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/bloom_filter.md)
-
-If you need one concrete usage pattern, the fastest check is usually the matching file in `test/`.
+Se o foco for hashing e tabela, continue em [[Hashing-and-Maps|Hashing and Maps]]. Se o foco for ordenação por chave, siga para [[Balanced-Trees|Balanced Trees]] ou [[Set|Set]].

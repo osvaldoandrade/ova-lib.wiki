@@ -1,15 +1,11 @@
 # API Conventions
 
-Three rules cover most of the public API.
+A API pública segue 3 regras.
 
-The first rule is naming. Public functions use snake case. Enum values use upper snake case. Shared callback types live in `types.h`.
+A primeira regra é nome. Funções públicas usam `snake_case`. Valores de enum usam `UPPER_SNAKE_CASE`. Tipos compartilhados de callback vivem em `types.h`.
 
-The second rule is ownership. Containers and graph-like modules free internal allocations and leave stored payload pointers to the caller.
+A segunda regra é posse. Os módulos liberam apenas suas alocações internas. Ponteiros de payload continuam sob controle do chamador. Isso vale para listas, filas, heaps, mapas, árvores, conjuntos e tries.
 
-The third rule is callbacks. Comparators and hash functions are not minor details. They define ordering, equality, and bucket placement. If two data structures do not use compatible callbacks, higher-level helpers such as set algebra stop being meaningful.
+A terceira regra é contrato de callback. Comparadores e funções de hash não são detalhe de implementação. Eles definem ordem, igualdade e distribuição. Se dois objetos usam contratos incompatíveis, operações compostas deixam de ser seguras ou deixam de fazer sentido. No módulo de conjuntos, por exemplo, álgebra entre conjuntos exige compatibilidade de tipo e de callbacks.
 
-Start with these files when you need the exact contract:
-
-- [include/types.h](https://github.com/osvaldoandrade/ova-lib/blob/main/include/types.h)
-- [docs/best-practices.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/best-practices.md)
-- [docs/containers.md](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/containers.md)
+Para uso prático, siga para [[Usage-Guide|Usage Guide]]. Para containers e mapa, siga para [[Containers|Containers]] e [[Hashing-and-Maps|Hashing and Maps]].
