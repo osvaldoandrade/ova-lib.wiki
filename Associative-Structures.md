@@ -4,13 +4,30 @@ Read this page when the problem is lookup, uniqueness, key order, prefix search,
 
 ## Choose by Result Shape
 
-| If you need... | Read... | Constructor family |
-| --- | --- | --- |
-| key to value lookup by hashing | [[Maps|Maps]] | `create_map(...)` |
-| uniqueness only | [[Sets|Sets]] | `create_set(...)` |
-| ordered keys, predecessor, successor, or range query | [[Trees|Trees]] | `create_tree(...)` |
-| exact word lookup and prefix expansion | [[Trie|Trie]] | `create_trie()` |
-| fast negative membership checks with false positives allowed | [[Bloom-Filter|Bloom Filter]] | `create_bloom_filter(...)` |
+For key to value lookup by hashing, read [Maps](Maps). Constructor family: `create_map(...)`.
+
+For uniqueness only, read [Sets](Sets). Constructor family: `create_set(...)`.
+
+For ordered keys, predecessor, successor, or range query, read [Trees](Trees). Constructor family: `create_tree(...)`.
+
+For exact word lookup and prefix expansion, read [Trie](Trie). Constructor family: `create_trie()`.
+
+For fast negative membership checks with false positives allowed, read [Bloom Filter](Bloom-Filter). Constructor family: `create_bloom_filter(...)`.
+
+## Selection Diagram
+
+```mermaid
+flowchart TD
+    A[Need lookup or membership] --> B{Need key-value pairs?}
+    B -->|yes| M[Maps]
+    B -->|no| C{Need key order?}
+    C -->|yes| T[Trees]
+    C -->|no| D{Need prefix search on words?}
+    D -->|yes| TR[Trie]
+    D -->|no| E{Need exact uniqueness or probabilistic prefilter?}
+    E -->|exact uniqueness| S[Sets]
+    E -->|prefilter| BF[Bloom Filter]
+```
 
 ## Decision Rules
 

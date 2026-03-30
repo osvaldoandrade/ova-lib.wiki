@@ -87,6 +87,25 @@ Queues and stacks store payload pointers only. They do not free the pointed-to o
 
 Destroy them with `queue->free(queue)` or `stack->free(stack)`. Free user payloads in your own code when your program owns them.
 
+## Example
+
+```c
+#include "queue.h"
+
+int main(void) {
+    queue *jobs = create_queue(QUEUE_TYPE_NORMAL, 0, NULL);
+    int a = 1;
+    int b = 2;
+
+    jobs->enqueue(jobs, &a);
+    jobs->enqueue(jobs, &b);
+
+    int *first = (int *)jobs->dequeue(jobs);
+    jobs->free(jobs);
+    return first && *first == 1 ? 0 : 1;
+}
+```
+
 ## Read Next
 
 If the next question is comparator-driven removal or `decrease_key`, move to [[Heaps-and-Priority-Queues|Heaps and Priority Queues]].

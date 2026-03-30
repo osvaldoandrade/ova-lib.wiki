@@ -85,6 +85,31 @@ Destroy them with `matrix->destroy(matrix)` and `vector->destroy(vector)`.
 
 The new matrices returned by `add`, `subtract`, `multiply`, `transpose`, `inverse`, and `copy` belong to the caller.
 
+## Example
+
+```c
+#include "matrix.h"
+
+int main(void) {
+    matrix *a = create_matrix(2, 2);
+    matrix *b = create_matrix(2, 2);
+
+    a->data[0][0] = 1; a->data[0][1] = 2;
+    a->data[1][0] = 3; a->data[1][1] = 4;
+
+    b->data[0][0] = 5; b->data[0][1] = 6;
+    b->data[1][0] = 7; b->data[1][1] = 8;
+
+    matrix *c = a->multiply(a, b);
+    double value = c ? c->data[0][0] : -1.0;
+
+    if (c) c->destroy(c);
+    a->destroy(a);
+    b->destroy(b);
+    return value == 19.0 ? 0 : 1;
+}
+```
+
 ## Read Next
 
 If the matrix and vector layer is only a base for a linear program, move to [[Linear-Programming-Solver|Linear Programming Solver]].

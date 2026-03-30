@@ -73,6 +73,40 @@ The shortest-path functions size the returned distance storage to the graph vert
 
 Both functions return a list of heap-allocated `graph_weighted_edge *` records. You must free each edge and then free the list container.
 
+## Representation Diagram
+
+```mermaid
+flowchart LR
+    G[graph] --> T{graph_type}
+    T --> D[GRAPH_DIRECTED]
+    T --> U[GRAPH_UNDIRECTED]
+    G --> R{graph_representation}
+    R --> AL[GRAPH_ADJACENCY_LIST]
+    R --> AM[GRAPH_ADJACENCY_MATRIX]
+```
+
+## Example
+
+```c
+#include "graph.h"
+
+int main(void) {
+    graph *g = create_graph(GRAPH_DIRECTED, GRAPH_ADJACENCY_LIST);
+    vector *dist = NULL;
+
+    graph_add_edge(g, 0, 1, 1.0);
+    graph_add_edge(g, 1, 2, 2.0);
+    graph_dijkstra(g, 0, &dist);
+
+    double d = dist ? dist->data[2] : -1.0;
+    if (dist) {
+        dist->destroy(dist);
+    }
+    graph_free(g);
+    return d == 3.0 ? 0 : 1;
+}
+```
+
 ## Ownership and Cleanup
 
 Destroy the graph with `graph_free`.

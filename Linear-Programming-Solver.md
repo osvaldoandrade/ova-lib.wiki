@@ -88,6 +88,35 @@ On success, the simplex solver writes:
 
 That tableau must be destroyed explicitly with `tableau->destroy(tableau)`.
 
+## Example
+
+```c
+#include "solver.h"
+
+int main(void) {
+    lp_problem *problem = create_problem(2, 2);
+    solver *simplex = create_solver(SOLVER_SIMPLEX);
+    matrix *tableau = NULL;
+
+    double objective[] = {1, 1};
+    double c1[] = {1, 0};
+    double c2[] = {0, 1};
+
+    problem->setObjective(problem, objective, PROBLEM_MAX);
+    problem->addConstraint(problem, c1, 1.0);
+    problem->addConstraint(problem, c2, 1.0);
+
+    int status = simplex->solve(problem, &tableau);
+
+    if (tableau) {
+        tableau->destroy(tableau);
+    }
+    simplex->destroy(simplex);
+    destroy_problem(problem);
+    return status == OPTIMAL ? 0 : 1;
+}
+```
+
 ## Helper Functions
 
 The header also exports:

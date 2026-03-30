@@ -10,10 +10,18 @@ The second layer is the linear-programming solver built on top of that matrix la
 
 ## Choose the Right Entry Point
 
-| If you need... | Read... |
-| --- | --- |
-| dense matrices, vectors, resize rules, determinant, inverse, and copy semantics | [[Matrix-and-Vector|Matrix and Vector]] |
-| LP problem construction, simplex solve status, tableau ownership, and solution storage | [[Linear-Programming-Solver|Linear Programming Solver]] |
+If you need dense matrices, vectors, resize rules, determinant, inverse, and copy semantics, read [Matrix and Vector](Matrix-and-Vector).
+
+If you need LP problem construction, simplex solve status, tableau ownership, and solution storage, read [Linear Programming Solver](Linear-Programming-Solver).
+
+## Layer Diagram
+
+```mermaid
+flowchart TD
+    N[Numerics and Optimization] --> MV[Matrix and Vector]
+    N --> LP[Linear Programming Solver]
+    LP --> MV
+```
 
 ## Boundary Between the Two Layers
 

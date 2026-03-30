@@ -60,6 +60,25 @@ Lists store pointers. They do not copy or destroy the pointed-to payloads.
 
 Destroy the list with `list->free(list)`. Free the payloads in your own code if your program owns them.
 
+## Example
+
+```c
+#include "list.h"
+
+int main(void) {
+    list *names = create_list(ARRAY_LIST, 2, NULL);
+    char *a = "alpha";
+    char *b = "beta";
+
+    names->insert(names, a, 0);
+    names->insert(names, b, 1);
+
+    char *first = (char *)names->get(names, 0);
+    names->free(names);
+    return first && first[0] == 'a' ? 0 : 1;
+}
+```
+
 ## When Not to Use a List
 
 If the main operation is FIFO removal, move to [[Queues-and-Stacks|Queues and Stacks]].

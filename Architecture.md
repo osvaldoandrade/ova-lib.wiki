@@ -14,12 +14,45 @@ That split matters because the struct fields in the first group are public API, 
 
 ## Module Map
 
-| Problem family | Headers | Wiki pages |
-| --- | --- | --- |
-| Sequence and order | `list.h`, `queue.h`, `stack.h`, `heap.h`, `deque.h`, `sort.h` | [[Containers|Containers]], [[Lists|Lists]], [[Queues-and-Stacks|Queues and Stacks]], [[Heaps-and-Priority-Queues|Heaps and Priority Queues]], [[Deque|Deque]], [[Sorting|Sorting]] |
-| Keyed and membership lookup | `map.h`, `set.h`, `tree.h`, `trie.h`, `bloom_filter.h` | [[Associative-Structures|Associative Structures]], [[Maps|Maps]], [[Sets|Sets]], [[Trees|Trees]], [[Trie|Trie]], [[Bloom-Filter|Bloom Filter]] |
-| Graph structure and graph algorithms | `graph.h` | [[Graphs|Graphs]] |
-| Dense numeric state and linear programming | `matrix.h`, `solver.h` | [[Numerics-and-Optimization|Numerics and Optimization]], [[Matrix-and-Vector|Matrix and Vector]], [[Linear-Programming-Solver|Linear Programming Solver]] |
+Sequence and order:
+[Containers](Containers), [Lists](Lists), [Queues and Stacks](Queues-and-Stacks), [Heaps and Priority Queues](Heaps-and-Priority-Queues), [Deque](Deque), [Sorting](Sorting).
+Headers: `list.h`, `queue.h`, `stack.h`, `heap.h`, `deque.h`, `sort.h`.
+
+Keyed and membership lookup:
+[Associative Structures](Associative-Structures), [Maps](Maps), [Sets](Sets), [Trees](Trees), [Trie](Trie), [Bloom Filter](Bloom-Filter).
+Headers: `map.h`, `set.h`, `tree.h`, `trie.h`, `bloom_filter.h`.
+
+Graph structure and graph algorithms:
+[Graphs](Graphs).
+Header: `graph.h`.
+
+Dense numeric state and linear programming:
+[Numerics and Optimization](Numerics-and-Optimization), [Matrix and Vector](Matrix-and-Vector), [Linear Programming Solver](Linear-Programming-Solver).
+Headers: `matrix.h`, `solver.h`.
+
+## Interface Map
+
+```mermaid
+flowchart LR
+    subgraph MethodTable["Public struct + method table"]
+        L[list]
+        Q[queue]
+        S[stack]
+        H[heap]
+        M[map]
+        MX[matrix]
+        V[vector]
+        SV[solver]
+        LP[lp_problem]
+    end
+    subgraph FreeFuncs["Opaque handle + free functions"]
+        G[graph]
+        T[tree]
+        ST[set]
+        TR[trie]
+        BF[bloom_filter]
+    end
+```
 
 ## Ownership Stops at the Payload Boundary
 

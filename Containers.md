@@ -4,13 +4,30 @@ Read this page when the main question is how values enter, leave, and stay order
 
 ## Choose by Access Pattern
 
-| If you need... | Read... | Constructor family |
-| --- | --- | --- |
-| indexed sequence access | [[Lists|Lists]] | `create_list(...)` |
-| FIFO or LIFO flow | [[Queues-and-Stacks|Queues and Stacks]] | `create_queue(...)`, `create_stack(...)` |
-| priority order or key updates inside the heap | [[Heaps-and-Priority-Queues|Heaps and Priority Queues]] | `create_heap(...)`, `create_queue(QUEUE_TYPE_PRIORITY, ...)` |
-| push and pop at both ends with random access | [[Deque|Deque]] | `create_deque(...)` |
-| in-place operations on a public `list` | [[Sorting|Sorting]] | `create_sorter(...)` |
+For indexed sequence access, read [Lists](Lists). Constructor family: `create_list(...)`.
+
+For FIFO or LIFO flow, read [Queues and Stacks](Queues-and-Stacks). Constructor families: `create_queue(...)`, `create_stack(...)`.
+
+For priority order or key updates inside the heap, read [Heaps and Priority Queues](Heaps-and-Priority-Queues). Constructor families: `create_heap(...)`, `create_queue(QUEUE_TYPE_PRIORITY, ...)`.
+
+For push and pop at both ends with random access, read [Deque](Deque). Constructor family: `create_deque(...)`.
+
+For in-place operations on a public `list`, read [Sorting](Sorting). Constructor family: `create_sorter(...)`.
+
+## Selection Diagram
+
+```mermaid
+flowchart TD
+    A[Need a linear structure] --> B{Need both ends?}
+    B -->|yes| DQ[Deque]
+    B -->|no| C{Need priority order?}
+    C -->|yes| HPQ[Heaps and Priority Queues]
+    C -->|no| D{Need FIFO or LIFO?}
+    D -->|yes| QS[Queues and Stacks]
+    D -->|no| E{Need indexed position?}
+    E -->|yes| L[Lists]
+    E -->|already have a list| S[Sorting]
+```
 
 ## Decision Rules
 

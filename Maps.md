@@ -80,6 +80,34 @@ The map owns its buckets, entries, and mutex when present. It does not own user 
 
 Destroy the map with `map->free(map)`. Free keys and values in your own code when your program owns them.
 
+## Example
+
+```c
+#include "map.h"
+#include <string.h>
+
+static int string_compare(const void *a, const void *b) {
+    const char *lhs = (const char *)a;
+    const char *rhs = (const char *)b;
+    if (!lhs && !rhs) return 0;
+    if (!lhs) return -1;
+    if (!rhs) return 1;
+    return strcmp(lhs, rhs);
+}
+
+int main(void) {
+    map *users = create_map(HASH_MAP, 10, NULL, string_compare);
+    char key[] = "alice";
+    int id = 7;
+
+    users->put(users, key, &id);
+    int *result = (int *)users->get(users, key);
+
+    users->free(users);
+    return result && *result == 7 ? 0 : 1;
+}
+```
+
 ## Read Next
 
 If the value is not separate from the key and uniqueness is the point, move to [[Sets|Sets]]. If order by key matters, move to [[Trees|Trees]].
