@@ -1,15 +1,13 @@
 # Containers
 
-O conjunto linear da biblioteca cobre `list`, `queue`, `stack`, `heap`, `map` e `deque`. Eles não são iguais em forma de API, mas compartilham o mesmo modelo de payload: o chamador mantém a posse do dado.
+This page covers the linear and priority-oriented modules: `list`, `queue`, `stack`, `heap`, `deque`, and `sort`.
 
-`create_list` seleciona 3 implementações. `ARRAY_LIST` serve leitura indexada. `LINKED_LIST` evita deslocamento de array, mas paga travessia por índice. `SORTED_LIST` mantém ordem em toda inserção e exige comparador.
+`create_list` selects `ARRAY_LIST`, `LINKED_LIST`, or `SORTED_LIST`. Array lists are the indexed-read path. Linked lists trade index speed for node-based insertion. Sorted lists keep order on every insert and require a comparator.
 
-`create_queue` seleciona fila FIFO ligada ou fila de prioridade baseada em heap binário. O caminho de prioridade usa o comparador para decidir quem sai primeiro.
+`create_queue` selects a linked FIFO queue or a priority queue backed by a binary heap. `create_stack` selects an array-backed or linked stack. `create_deque` builds a circular buffer with geometric growth.
 
-`create_stack` seleciona pilha sobre lista array ou lista ligada. `create_deque` usa buffer circular com crescimento geométrico.
+`create_heap` exposes the binary heap and the Fibonacci heap. The binary heap is the general path. The Fibonacci heap is the path that matters when `decrease_key` is part of the workload.
 
-O módulo `heap` oferece heap binário e heap de Fibonacci. O binário serve o caso comum. O de Fibonacci faz sentido quando `decrease_key` entra no fluxo.
+The sorting helper operates on the public `list` interface and provides quicksort, shuffle, reverse, binary search, copy, and min/max helpers. The current header exposes `create_sorter`, but not a matching public destroy function.
 
-O módulo `map` usa encadeamento separado e escolhe entre `HASH_MAP` e `HASH_TABLE`. O primeiro é simples. O segundo adiciona um mutex.
-
-Se o foco for hashing e tabela, continue em [[Hashing-and-Maps|Hashing and Maps]]. Se o foco for ordenação por chave, siga para [[Balanced-Trees|Balanced Trees]] ou [[Set|Set]].
+If you need keyed lookup, continue with [[Associative-Structures|Associative Structures]].

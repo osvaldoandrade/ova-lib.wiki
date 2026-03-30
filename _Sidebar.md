@@ -1,19 +1,17 @@
-### ova-lib
+### Start
 
 - [[Home|Home]]
 - [[Getting-Started|Getting Started]]
 - [[Architecture|Architecture]]
 - [[API-Conventions|API Conventions]]
-- [[Usage-Guide|Usage Guide]]
+
+### Modules
+
 - [[Containers|Containers]]
-- [[Hashing-and-Maps|Hashing and Maps]]
+- [[Associative-Structures|Associative Structures]]
 - [[Graphs|Graphs]]
-- [[Matrix-and-Vector-Operations|Matrix and Vector Operations]]
-- [[Simplex-Solver|Simplex Solver]]
-- [[Sorting-Helpers|Sorting Helpers]]
-- [[Balanced-Trees|Balanced Trees]]
-- [[Trie|Trie]]
-- [[Set|Set]]
-- [[Bloom-Filter|Bloom Filter]]
-- [[Performance-Notes|Performance Notes]]
-- [[Documentation-Review|Documentation Review]]
+- [[Numerics-and-Optimization|Numerics and Optimization]]
+
+### Project
+
+- [[Contributing|Contributing]]

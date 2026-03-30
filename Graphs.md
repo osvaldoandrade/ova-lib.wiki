@@ -1,11 +1,11 @@
 # Graphs
 
-O módulo de grafos suporta grafos dirigidos e não dirigidos, com 2 representações: lista de adjacência e matriz de adjacência.
+The graph module supports directed and undirected graphs with 2 representations: adjacency lists and adjacency matrices.
 
-Os vértices são identificados por `int` não negativo. `graph_add_edge` pode materializar vértices ausentes de forma implícita. Isso reduz cerimônia no uso, mas também significa que ids negativos seguem sendo a fronteira de validade.
+Vertices are identified by non-negative `int` ids. `graph_add_edge` can materialize missing endpoint vertices implicitly. Negative ids remain invalid.
 
-A lista de adjacência escala melhor com grafos esparsos. A matriz de adjacência simplifica consulta direta de aresta e combina melhor com rotinas densas, ao custo quadrático de armazenamento.
+Adjacency lists scale with edge count and fit traversal-heavy sparse graphs. Adjacency matrices trade memory for direct edge lookup and dense-graph routines.
 
-O módulo expõe 3 camadas. A primeira altera estrutura: adicionar vértice, adicionar aresta, remover aresta, consultar vizinhos e peso. A segunda percorre: BFS, DFS iterativo, DFS recursivo, ordenação topológica, componentes conectados e componentes fortemente conectados. A terceira resolve problemas clássicos: Dijkstra, Bellman-Ford, Floyd-Warshall, Prim, Kruskal e detecção de ciclo.
+The module exposes 3 layers. The structural layer covers vertex and edge mutation plus neighbor and weight queries. The traversal layer covers BFS, DFS, topological sort, connected components, and strongly connected components. The algorithm layer covers Dijkstra, Bellman-Ford, Floyd-Warshall, Prim, Kruskal, and cycle detection.
 
-Os retornos têm 3 formas. Algumas funções retornam listas de ponteiros para ids de vértices mantidos pelo próprio grafo. Outras retornam `vector *` ou `matrix *` alocados para o chamador destruir. As rotinas de MST retornam listas de `graph_weighted_edge *` alocados dinamicamente; o chamador deve liberar cada aresta.
+Return ownership varies by routine. Traversals usually return lists of graph-owned vertex-id pointers. Shortest-path and all-pairs routines return allocated `vector *` or `matrix *` objects. The MST routines return lists of heap-allocated `graph_weighted_edge *` records that the caller must free.

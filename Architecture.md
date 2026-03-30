@@ -1,9 +1,11 @@
 # Architecture
 
-ova-lib usa 2 formas públicas de interface. Uma parte da API usa tipos opacos e funções livres. Outra parte expõe `struct`s públicas com campos e ponteiros de função. O ponto importante é factual: a árvore atual não segue um único padrão.
+The public API uses 2 interface styles. Some modules are opaque handles with free functions. Others expose public structs with fields and method pointers. The current tree does not follow one uniform pattern, and the wiki should not pretend that it does.
 
-Os módulos `graph`, `tree`, `set`, `trie` e `bloom_filter` usam tipos opacos. Os módulos `list`, `queue`, `heap`, `stack`, `matrix`, `vector`, `map`, `solver` e `lp_problem` expõem estrutura pública.
+`graph`, `tree`, `set`, `trie`, and `bloom_filter` are opaque-handle modules. `list`, `queue`, `heap`, `stack`, `matrix`, `vector`, `map`, `solver`, and `lp_problem` expose public structure.
 
-O repositório é dividido em 5 áreas. `include/` define a superfície pública. `src/` contém a implementação. `test/` contém programas pequenos por módulo. `docs/` contém a narrativa longa no repositório principal. Este wiki agora espelha a navegação para leitura contínua.
+The repository is split into 4 functional areas. `include/` defines the public surface. `src/` contains the implementation. `test/` contains focused test programs. `docs/` in the main repository carries the longer narrative, while this wiki keeps the rendered, project-facing guide.
 
-Para regras de uso e posse de memória, continue em [[API-Conventions|API Conventions]]. Para o recorte por módulo, siga para [[Containers|Containers]], [[Graphs|Graphs]] ou [[Matrix-and-Vector-Operations|Matrix and Vector Operations]].
+Threading is narrow by design. Only `HASH_TABLE` adds internal locking. Everything else is a caller-synchronized API.
+
+For naming, ownership, and callback rules, continue with [[API-Conventions|API Conventions]].

@@ -1,7 +1,7 @@
 # Getting Started
 
-O caminho curto tem 4 passos. Primeiro, identifique o módulo. Depois, leia a página do wiki daquele módulo. Em seguida, confirme o contrato no cabeçalho público correspondente em `include/`. Por fim, valide um caso de uso em `test/`.
+The shortest path through the project has 4 steps. First, identify the module. Second, read the matching wiki page. Third, confirm the exact contract in the public header under `include/`. Fourth, inspect the matching test under `test/` if you need a concrete call pattern.
 
-O projeto expõe 16 cabeçalhos públicos, 32 arquivos `.c` de biblioteca e 22 executáveis de teste. A construção usa CMake e gera as variantes estática e compartilhada.
+The build uses CMake and produces both static and shared libraries. The repository also wires 22 test programs into CTest.
 
-Se o foco for estrutura, siga para [[Architecture|Architecture]]. Se o foco for uso, siga para [[Usage-Guide|Usage Guide]]. Se o foco for containers, o ponto de entrada é [[Containers|Containers]].
+For orientation, continue with [[Architecture|Architecture]]. For contract rules that apply across the whole codebase, continue with [[API-Conventions|API Conventions]]. For module-level reading, jump straight to [[Containers|Containers]], [[Associative-Structures|Associative Structures]], [[Graphs|Graphs]], or [[Numerics-and-Optimization|Numerics and Optimization]].

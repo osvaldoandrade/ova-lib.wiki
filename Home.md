@@ -1,26 +1,22 @@
-# ova-lib Wiki
+# ova-lib
 
-Este wiki volta a ser autônomo. A navegação principal usa páginas do próprio wiki, com links nativos de wiki, para manter a leitura em `.../wiki/...` e evitar abrir arquivos Markdown fora dele.
+ova-lib is a C11 library of core data structures and numeric helpers. The project currently exposes 16 public headers, builds 32 library source files, and runs 22 unit-test executables. This wiki is the rendered guide for the current public surface.
 
-## Mapa
+## Start Here
 
 - [[Getting-Started|Getting Started]]
 - [[Architecture|Architecture]]
 - [[API-Conventions|API Conventions]]
-- [[Usage-Guide|Usage Guide]]
+
+## Module Guide
+
 - [[Containers|Containers]]
-- [[Hashing-and-Maps|Hashing and Maps]]
+- [[Associative-Structures|Associative Structures]]
 - [[Graphs|Graphs]]
-- [[Matrix-and-Vector-Operations|Matrix and Vector Operations]]
-- [[Simplex-Solver|Simplex Solver]]
-- [[Sorting-Helpers|Sorting Helpers]]
-- [[Balanced-Trees|Balanced Trees]]
-- [[Trie|Trie]]
-- [[Set|Set]]
-- [[Bloom-Filter|Bloom Filter]]
-- [[Performance-Notes|Performance Notes]]
-- [[Documentation-Review|Documentation Review]]
+- [[Numerics-and-Optimization|Numerics and Optimization]]
 
-## Leitura
+## Project
 
-Comece em [[Getting-Started|Getting Started]]. Se a dúvida for estrutural, siga para [[Architecture|Architecture]]. Se a dúvida for de uso, o caminho curto é [[Usage-Guide|Usage Guide]] e depois a página do módulo.
+- [[Contributing|Contributing]]
+
+The flow is simple: start with the module page, confirm the final contract in `include/`, and check `test/` when you need an exact usage pattern.
