@@ -1,11 +1,24 @@
 # Numerics and Optimization
 
-This page groups `matrix`, `vector`, and the linear-programming solver.
+Read this page when the problem is dense numeric state or linear programming.
 
-The matrix API is a public-struct API. Callers see `data`, `rows`, and `cols`, write cells directly, and then use method pointers such as `add`, `subtract`, `multiply`, `transpose`, `inverse`, `resize`, `copy`, and `destroy`.
+The numeric part of the library is split into 2 layers.
 
-`create_matrix` fails for non-positive dimensions. `create_vector` builds a zero-initialized `double` buffer with `resize`, `print`, and `destroy`.
+The first layer is the matrix and vector API. Use it when you need dense in-memory numeric storage and matrix operations. Read [[Matrix-and-Vector|Matrix and Vector]].
 
-The simplex layer starts with `create_problem` and `create_solver`. The current implementation supports `SOLVER_SIMPLEX` only. The other enum values exist in the public header, but are not complete solver implementations in the source tree.
+The second layer is the linear-programming solver built on top of that matrix layer. Use it when the problem is a linear objective with `<=` constraints. Read [[Linear-Programming-Solver|Linear Programming Solver]].
 
-When simplex succeeds, the solution is written into `problem->solution`, the objective value is written into `problem->z_value`, and the tableau returned through `out_tableau` belongs to the caller.
+## Choose the Right Entry Point
+
+| If you need... | Read... |
+| --- | --- |
+| dense matrices, vectors, resize rules, determinant, inverse, and copy semantics | [[Matrix-and-Vector|Matrix and Vector]] |
+| LP problem construction, simplex solve status, tableau ownership, and solution storage | [[Linear-Programming-Solver|Linear Programming Solver]] |
+
+## Boundary Between the Two Layers
+
+The solver layer allocates and uses `matrix` and `vector` objects directly. That means the matrix ownership rules still apply inside solver code.
+
+If the problem stops at matrix arithmetic, stay in the matrix layer.
+
+If the problem is a linear program, read the matrix page first and then the solver page.

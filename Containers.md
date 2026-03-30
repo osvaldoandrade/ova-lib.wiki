@@ -1,13 +1,33 @@
 # Containers
 
-This page covers the linear and priority-oriented modules: `list`, `queue`, `stack`, `heap`, `deque`, and `sort`.
+Read this page when the main question is how values enter, leave, and stay ordered in memory. The right structure is decided by 3 facts: how you address elements, which end you remove from, and whether order is caller-driven or comparator-driven.
 
-`create_list` selects `ARRAY_LIST`, `LINKED_LIST`, or `SORTED_LIST`. Array lists are the indexed-read path. Linked lists trade index speed for node-based insertion. Sorted lists keep order on every insert and require a comparator.
+## Choose by Access Pattern
 
-`create_queue` selects a linked FIFO queue or a priority queue backed by a binary heap. `create_stack` selects an array-backed or linked stack. `create_deque` builds a circular buffer with geometric growth.
+| If you need... | Read... | Constructor family |
+| --- | --- | --- |
+| indexed sequence access | [[Lists|Lists]] | `create_list(...)` |
+| FIFO or LIFO flow | [[Queues-and-Stacks|Queues and Stacks]] | `create_queue(...)`, `create_stack(...)` |
+| priority order or key updates inside the heap | [[Heaps-and-Priority-Queues|Heaps and Priority Queues]] | `create_heap(...)`, `create_queue(QUEUE_TYPE_PRIORITY, ...)` |
+| push and pop at both ends with random access | [[Deque|Deque]] | `create_deque(...)` |
+| in-place operations on a public `list` | [[Sorting|Sorting]] | `create_sorter(...)` |
 
-`create_heap` exposes the binary heap and the Fibonacci heap. The binary heap is the general path. The Fibonacci heap is the path that matters when `decrease_key` is part of the workload.
+## Decision Rules
 
-The sorting helper operates on the public `list` interface and provides quicksort, shuffle, reverse, binary search, copy, and min/max helpers. The current header exposes `create_sorter`, but not a matching public destroy function.
+Use a list when position matters and the caller chooses the insertion index.
 
-If you need keyed lookup, continue with [[Associative-Structures|Associative Structures]].
+Use a queue when removal must happen from one end and insertion from the other.
+
+Use a stack when the next element out must be the last element in.
+
+Use a heap when order comes from a comparator and you only care about the current top element, not indexed traversal.
+
+Use a deque when you need both ends and still want indexed reads.
+
+Use the sorting helper when you already have a `list` and want sorting, reversing, shuffling, binary search, or min/max without changing to another container family.
+
+## What All Container Pages Cover
+
+Each module page below answers five caller questions: the constructor contract, the operation set, the ownership rule, the empty-case behavior, and the places where one implementation behaves differently from another.
+
+Move next to [[Lists|Lists]], [[Queues-and-Stacks|Queues and Stacks]], [[Heaps-and-Priority-Queues|Heaps and Priority Queues]], [[Deque|Deque]], or [[Sorting|Sorting]].

@@ -1,13 +1,35 @@
 # Associative Structures
 
-This page groups the keyed and membership-oriented modules: `map`, `set`, `tree`, `trie`, and `bloom_filter`.
+Read this page when the problem is lookup, uniqueness, key order, prefix search, or membership testing. The first question is not which structure is fastest in theory. The first question is what kind of answer you need back: one value, one yes or no, values in key order, words under a prefix, or a probabilistic prefilter.
 
-`create_map` selects `HASH_MAP` or `HASH_TABLE`. Both use separate chaining. `HASH_TABLE` adds one mutex around `put`, `get`, and `remove`. The table grows when the load factor exceeds `0.75`. The exported hash functions are `bernstein_hash`, `fnv1a_hash`, `xor_hash`, `rotational_hash`, and `additive_hash`.
+## Choose by Result Shape
 
-`create_set` selects `SET_HASH` or `SET_TREE`. Hash sets depend on compatible comparator and hash callbacks. Tree sets depend on the comparator and preserve order when materialized to a list.
+| If you need... | Read... | Constructor family |
+| --- | --- | --- |
+| key to value lookup by hashing | [[Maps|Maps]] | `create_map(...)` |
+| uniqueness only | [[Sets|Sets]] | `create_set(...)` |
+| ordered keys, predecessor, successor, or range query | [[Trees|Trees]] | `create_tree(...)` |
+| exact word lookup and prefix expansion | [[Trie|Trie]] | `create_trie()` |
+| fast negative membership checks with false positives allowed | [[Bloom-Filter|Bloom Filter]] | `create_bloom_filter(...)` |
 
-`create_tree` selects `TREE_AVL` or `TREE_RED_BLACK`. Both store caller-owned key and value pointers and return values, not keys, from search and min/max helpers.
+## Decision Rules
 
-`create_trie` builds a byte-oriented prefix tree. Prefix enumeration returns heap-allocated strings plus an allocated list container.
+Use a map when the stored object is a key-value pair and the caller wants to retrieve the value later by key.
 
-`create_bloom_filter` builds a probabilistic membership structure from an expected count and a target false-positive rate.
+Use a set when the payload itself is the key and uniqueness is the point.
+
+Use a tree when key order is part of the problem, not a by-product.
+
+Use a trie when the query is over prefixes of byte strings.
+
+Use a bloom filter when you want a cheap prefilter before a more expensive exact lookup.
+
+## The Common Boundaries
+
+Hash-based structures depend on the comparator and hash function agreeing on equality.
+
+Tree-based structures depend on the comparator alone.
+
+The bloom filter never stores payload pointers. The other structures do.
+
+Move next to [[Maps|Maps]], [[Sets|Sets]], [[Trees|Trees]], [[Trie|Trie]], or [[Bloom-Filter|Bloom Filter]].
