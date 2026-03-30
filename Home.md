@@ -22,31 +22,6 @@ If the problem is the library shape, public API styles, or the thread-safety bou
 
 If the problem is contribution rules, start with [Contributing](Contributing).
 
-## Reading Map
-
-```mermaid
-flowchart TD
-    H[Home] --> GS[Getting Started]
-    H --> A[Architecture]
-    H --> C[API Conventions]
-    H --> LC[Containers]
-    H --> AC[Associative Structures]
-    H --> GR[Graphs]
-    H --> NO[Numerics and Optimization]
-    LC --> L[Lists]
-    LC --> QS[Queues and Stacks]
-    LC --> HPQ[Heaps and Priority Queues]
-    LC --> DQ[Deque]
-    LC --> SO[Sorting]
-    AC --> M[Maps]
-    AC --> S[Sets]
-    AC --> T[Trees]
-    AC --> TR[Trie]
-    AC --> BF[Bloom Filter]
-    NO --> MV[Matrix and Vector]
-    NO --> LP[Linear Programming Solver]
-```
-
 ## One-Minute Example
 
 This is the smallest useful path through the library for indexed sequence access:
