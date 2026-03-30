@@ -1,18 +1,27 @@
-Welcome to the ova-lib wiki!
+# ova-lib Wiki
 
-## Table of Contents
-- [Architecture](wiki/architecture)
-- [API & Conventions](wiki/Public-API-&-Conventions)
-- [Containers](wiki/Containers)
-- [Hashing Theory & Practice](docs/hashing.md)
-- [Hash Map Implementation](docs/map.md)
-- [Sorting Algorithms](docs/sorting.md)
-- [Matrix & Vector](docs/matrix.md)
-- [LP Solver — Simplex](docs/solver-simplex.md)
-- [LP Solver — Dual, Lagrangian, B&B/B&C](docs/solver-advanced.md)
-- [Thread-Safety & Memory Model](docs/thread-safety.md)
-- [Benchmarks & Methodology](docs/benchmarks.md)
-- [Testing & Verification](docs/testing.md)
-- [Usage Cookbook (C)](docs/usage-examples.md)
-- [CI/CD & Releases](docs/ci.md)
-- [Roadmap](docs/roadmap.md)
+The wiki is the short path into the repo docs. The repo owns the full manual. The wiki keeps 5 orientation pages and stable links into `README.md` and `docs/`.
+
+## Start Here
+
+- [Getting Started](Getting-Started.md)
+- [Architecture](Architecture.md)
+- [API Conventions](API-Conventions.md)
+- [Containers](Containers.md)
+- [Hashing and Maps](Hashing-and-Maps.md)
+
+## Canonical Docs in the Main Repo
+
+- [README](https://github.com/osvaldoandrade/ova-lib/blob/main/README.md)
+- [Architecture overview](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/architecture.md)
+- [Usage guide](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/best-practices.md)
+- [Containers, heaps, maps, and deque](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/containers.md)
+- [Graphs](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/graph.md)
+- [Matrix and vector operations](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/matrix.md)
+- [Simplex solver](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/solver-simplex.md)
+- [Balanced trees](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trees.md)
+- [Trie](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/trie.md)
+- [Set](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/set.md)
+- [Bloom filter](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/bloom_filter.md)
+- [Performance notes](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/benchmarks.md)
+- [Documentation review, 2026-03-29](https://github.com/osvaldoandrade/ova-lib/blob/main/docs/recommendations.md)
