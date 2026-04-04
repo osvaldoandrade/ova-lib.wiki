@@ -20,9 +20,9 @@ Use `GRAPH_ADJACENCY_MATRIX` when direct edge lookup matters more than edge-coun
 
 Vertices are identified by non-negative `int` ids.
 
-`graph_add_vertex` adds one vertex explicitly.
+`add_vertex` adds one vertex explicitly, called as `g->add_vertex(g, ...)`.
 
-`graph_add_edge` also creates missing endpoint vertices implicitly. If the edge list is your source of truth, you can build the graph by adding edges only.
+`add_edge` also creates missing endpoint vertices implicitly. If the edge list is your source of truth, you can build the graph by adding edges only.
 
 Edge weights are `double`. Missing edges are represented internally by `GRAPH_NO_EDGE`, which is `INFINITY` in the current source.
 
@@ -30,28 +30,28 @@ Edge weights are `double`. Missing edges are represented internally by `GRAPH_NO
 
 | Operation | Meaning |
 | --- | --- |
-| `graph_add_vertex` | adds one vertex if the id is non-negative and not already present |
-| `graph_add_edge` | adds one weighted edge and, for undirected graphs, the symmetric edge |
-| `graph_remove_edge` | removes the edge and, for undirected graphs, the symmetric edge |
-| `graph_has_edge` | returns whether an edge exists |
-| `graph_get_neighbors` | returns a new list container of neighbor vertex ids |
-| `graph_vertex_count` | returns the number of present vertices |
-| `graph_has_vertex` | returns whether a vertex id is present |
-| `graph_get_edge_weight` | returns the stored weight or `GRAPH_NO_EDGE` |
+| `add_vertex` | adds one vertex if the id is non-negative and not already present |
+| `add_edge` | adds one weighted edge and, for undirected graphs, the symmetric edge |
+| `remove_edge` | removes the edge and, for undirected graphs, the symmetric edge |
+| `has_edge` | returns whether an edge exists |
+| `get_neighbors` | returns a new list container of neighbor vertex ids |
+| `vertex_count` | returns the number of present vertices |
+| `has_vertex` | returns whether a vertex id is present |
+| `get_edge_weight` | returns the stored weight or `GRAPH_NO_EDGE` |
 
-`graph_get_neighbors` returns a list container even when the vertex is missing. In that case the list is empty.
+`get_neighbors` returns a list container even when the vertex is missing. In that case the list is empty.
 
 ## Traversal and Topology
 
 | Function | Result shape | Notes |
 | --- | --- | --- |
-| `graph_bfs` | list of vertex ids | invalid start vertex returns an empty list |
-| `graph_dfs_iterative` | list of vertex ids | invalid start vertex returns an empty list |
-| `graph_dfs_recursive` | list of vertex ids | invalid start vertex returns an empty list |
-| `graph_topological_sort` | list of vertex ids or `NULL` | returns `NULL` on cyclic directed graphs |
-| `graph_connected_components` | outer list of inner vertex-id lists | use for undirected connectivity |
-| `graph_strongly_connected_components` | outer list of inner vertex-id lists | for directed graphs |
-| `graph_has_cycle` | `bool` | detects cycles under the graph type |
+| `bfs` | list of vertex ids | invalid start vertex returns an empty list |
+| `dfs_iterative` | list of vertex ids | invalid start vertex returns an empty list |
+| `dfs_recursive` | list of vertex ids | invalid start vertex returns an empty list |
+| `topological_sort` | list of vertex ids or `NULL` | returns `NULL` on cyclic directed graphs |
+| `connected_components` | outer list of inner vertex-id lists | use for undirected connectivity |
+| `strongly_connected_components` | outer list of inner vertex-id lists | for directed graphs |
+| `has_cycle` | `bool` | detects cycles under the graph type |
 
 Traversal result lists contain graph-owned `int *` vertex-id pointers. Free the list container. Do not free the integers inside it.
 
@@ -59,17 +59,17 @@ Traversal result lists contain graph-owned `int *` vertex-id pointers. Free the 
 
 | Function | Return contract | Caller cleanup |
 | --- | --- | --- |
-| `graph_dijkstra` | returns `1` on success, `0` on failure | destroy the returned `vector` |
-| `graph_bellman_ford` | returns `1` on success, `0` on failure or reachable negative cycle | destroy the returned `vector` if one is produced |
-| `graph_floyd_warshall` | returns `matrix *` or `NULL` | destroy the returned `matrix` |
+| `dijkstra` | returns `1` on success, `0` on failure | free the returned `vector` |
+| `bellman_ford` | returns `1` on success, `0` on failure or reachable negative cycle | free the returned `vector` if one is produced |
+| `floyd_warshall` | returns `matrix *` or `NULL` | free the returned `matrix` |
 
 The shortest-path functions size the returned distance storage to the graph vertex capacity, not only to the count of present vertices. Missing or unreachable vertices therefore still occupy slots in the result.
 
 ## Minimum Spanning Trees
 
-`graph_mst_prim` and `graph_mst_kruskal` are for undirected graphs. On directed graphs they return `NULL`.
+`mst_prim` and `mst_kruskal` are for undirected graphs. On directed graphs they return `NULL`.
 
-`graph_mst_prim` accepts a start vertex, but if that vertex is invalid it falls back to the first present vertex.
+`mst_prim` accepts a start vertex, but if that vertex is invalid it falls back to the first present vertex.
 
 Both functions return a list of heap-allocated `graph_weighted_edge *` records. You must free each edge and then free the list container.
 
@@ -94,22 +94,22 @@ int main(void) {
     graph *g = create_graph(GRAPH_DIRECTED, GRAPH_ADJACENCY_LIST);
     vector *dist = NULL;
 
-    graph_add_edge(g, 0, 1, 1.0);
-    graph_add_edge(g, 1, 2, 2.0);
-    graph_dijkstra(g, 0, &dist);
+    g->add_edge(g, 0, 1, 1.0);
+    g->add_edge(g, 1, 2, 2.0);
+    g->dijkstra(g, 0, &dist);
 
-    double d = dist ? dist->data[2] : -1.0;
+    double d = dist ? dist->get(dist, 2) : -1.0;
     if (dist) {
-        dist->destroy(dist);
+        dist->free(dist);
     }
-    graph_free(g);
+    g->free(g);
     return d == 3.0 ? 0 : 1;
 }
 ```
 
 ## Ownership and Cleanup
 
-Destroy the graph with `graph_free`.
+Destroy the graph with `g->free(g)`.
 
 Destroy neighbor lists, traversal lists, component lists, SCC lists, MST edge lists, Floyd-Warshall matrices, and distance vectors on the caller side.
 

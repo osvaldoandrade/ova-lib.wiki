@@ -12,13 +12,13 @@ bloom_filter *create_bloom_filter(int expected_elements, double false_positive_r
 
 The public API is:
 
-| Function | Meaning |
+| Field | Meaning |
 | --- | --- |
-| `bloom_filter_add` | inserts one key represented as bytes plus length |
-| `bloom_filter_might_contain` | returns `true` for “possibly present” and `false` for “definitely absent” |
-| `bloom_filter_clear` | clears the filter state |
-| `bloom_filter_current_fpp` | estimates the current false-positive probability |
-| `bloom_filter_free` | frees filter storage |
+| `add` | inserts one key represented as bytes plus length |
+| `might_contain` | returns `true` for “possibly present” and `false` for “definitely absent” |
+| `clear` | clears the filter state |
+| `current_fpp` | estimates the current false-positive probability |
+| `free` | frees filter storage |
 
 ## Construction Rules
 
@@ -38,15 +38,15 @@ That means binary keys are valid input.
 
 The shipped tests also verify that empty keys are supported:
 
-`bloom_filter_add(bf, NULL, 0)` is valid
+`bf->add(bf, NULL, 0)` is valid
 
-`bloom_filter_might_contain(bf, NULL, 0)` is valid
+`bf->might_contain(bf, NULL, 0)` is valid
 
 All empty keys are treated as the same logical key because the byte sequence length is `0`
 
 ## What the Result Means
 
-`false` from `bloom_filter_might_contain` means the key is definitely absent.
+`false` from `bf->might_contain(bf, ...)` means the key is definitely absent.
 
 `true` means the key may be present. A later exact lookup in a map, set, tree, or trie may still say “not found.”
 
@@ -54,17 +54,17 @@ That is why the Bloom filter is a prefilter, not a replacement for exact storage
 
 ## `current_fpp` and Repeated Inserts
 
-`bloom_filter_current_fpp` estimates the current false-positive probability from the current bit-array configuration and the count of `add` calls performed.
+`bf->current_fpp(bf)` estimates the current false-positive probability from the current bit-array configuration and the count of `add` calls performed.
 
 The current implementation increments that count on every `add` call. Repeated insertion of the same key therefore still increases the internal insert counter and can raise the reported estimate.
 
-After `bloom_filter_clear`, the bit array resets and `current_fpp` returns `0.0`.
+After `bf->clear(bf)`, the bit array resets and `current_fpp` returns `0.0`.
 
 ## Ownership and Cleanup
 
 The filter stores bits only. It never stores payload pointers and never frees caller payloads.
 
-Destroy the filter with `bloom_filter_free`.
+Destroy the filter with `bf->free(bf)`.
 
 ## Read Next
 

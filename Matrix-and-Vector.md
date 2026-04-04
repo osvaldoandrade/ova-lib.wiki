@@ -17,22 +17,26 @@ vector *create_vector(int size);
 
 ## Public Struct Shape
 
-The matrix API is a public-struct API. The caller sees and writes:
+Both `matrix` and `vector` use the method-table struct pattern: each struct carries a `void *impl` (opaque internal storage) and a set of function pointers for every operation. Callers never touch internal fields directly.
 
 | Matrix field | Meaning |
 | --- | --- |
-| `data` | row-pointer array of `double *` rows |
-| `rows` | current row count |
-| `cols` | current column count |
+| `impl` | opaque internal storage — do not access directly |
+| `get(self, row, col)` | read a single element |
+| `set(self, row, col, value)` | write a single element |
+| `rows(self)` | query the current row count |
+| `cols(self)` | query the current column count |
 
-The vector API is also a public-struct API:
+Use `m->get(m, row, col)` to read and `m->set(m, row, col, value)` to write. Use `m->rows(m)` and `m->cols(m)` to query dimensions.
 
 | Vector field | Meaning |
 | --- | --- |
-| `data` | contiguous `double` buffer |
-| `size` | current element count |
+| `impl` | opaque internal storage — do not access directly |
+| `get(self, index)` | read a single element |
+| `set(self, index, value)` | write a single element |
+| `size(self)` | query the current element count |
 
-That means callers write values directly into `data` and then call the higher operations through method pointers.
+Use `v->get(v, index)` to read, `v->set(v, index, value)` to write, and `v->size(v)` for the element count.
 
 ## Matrix Operations
 
@@ -47,7 +51,7 @@ That means callers write values directly into `data` and then call the higher op
 | `resize` | resizes in place and returns `0` on success, `-1` on failure |
 | `copy` | returns a new duplicate matrix |
 | `print` | prints matrix contents |
-| `destroy` | frees the matrix |
+| `free` | frees the matrix |
 
 ## Shape Rules
 
@@ -81,7 +85,7 @@ Matrices own their row allocations and the row-pointer array.
 
 Vectors own their `double *data` buffer.
 
-Destroy them with `matrix->destroy(matrix)` and `vector->destroy(vector)`.
+Destroy them with `matrix->free(matrix)` and `vector->free(vector)`.
 
 The new matrices returned by `add`, `subtract`, `multiply`, `transpose`, `inverse`, and `copy` belong to the caller.
 
@@ -94,18 +98,18 @@ int main(void) {
     matrix *a = create_matrix(2, 2);
     matrix *b = create_matrix(2, 2);
 
-    a->data[0][0] = 1; a->data[0][1] = 2;
-    a->data[1][0] = 3; a->data[1][1] = 4;
+    a->set(a, 0, 0, 1.0); a->set(a, 0, 1, 2.0);
+    a->set(a, 1, 0, 3.0); a->set(a, 1, 1, 4.0);
 
-    b->data[0][0] = 5; b->data[0][1] = 6;
-    b->data[1][0] = 7; b->data[1][1] = 8;
+    b->set(b, 0, 0, 5.0); b->set(b, 0, 1, 6.0);
+    b->set(b, 1, 0, 7.0); b->set(b, 1, 1, 8.0);
 
     matrix *c = a->multiply(a, b);
-    double value = c ? c->data[0][0] : -1.0;
+    double value = c ? c->get(c, 0, 0) : -1.0;
 
-    if (c) c->destroy(c);
-    a->destroy(a);
-    b->destroy(b);
+    if (c) c->free(c);
+    a->free(a);
+    b->free(b);
     return value == 19.0 ? 0 : 1;
 }
 ```

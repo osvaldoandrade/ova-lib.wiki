@@ -26,9 +26,11 @@ Both variants use separate chaining with linked `map_entry` nodes.
 | `put(self, key, data)` | inserts or updates one key-value pair |
 | `get(self, key)` | returns the stored value for a key or `NULL` |
 | `remove(self, key)` | removes a key and returns its value or `NULL` |
+| `size(self)` | returns the current number of stored entries |
+| `capacity(self)` | returns the current bucket count |
 | `free(self)` | frees buckets, entries, and the map object |
 
-The helper `map_put_bulk(map *m, void **keys, void **values, int count)` inserts multiple pairs. If the map is `NULL`, either pointer array is `NULL`, or `count <= 0`, it does nothing.
+The method-table field `put_bulk(self, keys, values, count)` inserts multiple pairs. It is called as `map->put_bulk(map, keys, values, count)`. If the map is `NULL`, either pointer array is `NULL`, or `count <= 0`, it does nothing.
 
 ## Capacity, Growth, and Hashing
 
@@ -58,7 +60,7 @@ Those 2 callbacks must agree. Equal keys must land in the same equality class an
 
 If `put` sees an existing key, the map updates the stored value. The shipped tests verify that the last inserted value is the value later returned by `get`.
 
-The same rule applies to `map_put_bulk`: if the bulk input repeats a key, the final value for that key is the last one in the bulk input.
+The same rule applies to `put_bulk`: if the bulk input repeats a key, the final value for that key is the last one in the bulk input.
 
 ## `NULL` Keys and `NULL` Values
 

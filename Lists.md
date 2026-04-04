@@ -20,7 +20,7 @@ Every list exposes the same method table:
 | `size(self)` | returns the current element count |
 | `free(self)` | frees the list and internal storage |
 
-The helper `list_insert_bulk(list *l, void **elements, int count)` appends all pointers from the array. If the list is `NULL`, the array is `NULL`, or `count <= 0`, it does nothing.
+The method-table field `insert_bulk(self, elements, count)` appends all pointers from the array. It is called as `list->insert_bulk(list, elements, count)`. If the list is `NULL`, the array is `NULL`, or `count <= 0`, it does nothing.
 
 ## Choose the Variant
 

@@ -7,12 +7,10 @@ Read this page when you already have a public `list` and want in-place list oper
 The constructor is:
 
 ```c
-sorter *create_sorter(list *data, comparator cmp);
+sorter *create_sorter(comparator cmp);
 ```
 
-`data` is ignored by the current implementation. The comparator is the part that matters.
-
-The public header does not expose a destroy function for `sorter`. The shipped tests free the sorter with plain `free(s)`, and that is the current contract.
+Cleanup is done via the method-table `free` field: `sorter->free(sorter)`.
 
 ## Operation Set
 
@@ -52,4 +50,4 @@ The sorter never owns list payloads.
 
 The destination of `copy` becomes another owner of the list container only, not of the payload objects. If you later free both lists, you still must free shared payloads in the right place in your own program.
 
-Free the sorter with `free(sorter_ptr)` and free the list containers with their own `free` method.
+Free the sorter with `sorter->free(sorter)` and free the list containers with their own `free` method.

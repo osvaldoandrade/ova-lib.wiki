@@ -2,15 +2,13 @@
 
 Read this page when you need the library shape before you choose a module. The main points are the public API style, the ownership boundary, the result-lifetime rule, and the concurrency boundary.
 
-## Two Public API Styles
+## One Public API Style
 
-The library exposes 2 interface styles.
+Every module uses the method-table struct pattern. `list`, `queue`, `stack`, `heap`, `map`, `set`, `tree`, `trie`, `graph`, `bloom_filter`, `deque`, `matrix`, `vector`, `solver`, `lp_problem`, and `sorter` all share this shape.
 
-The first style is the method-table struct. `list`, `queue`, `stack`, `heap`, `map`, `matrix`, `vector`, `solver`, and `lp_problem` use this shape. You construct an object, keep a public struct pointer, and call through fields such as `insert`, `pop`, `destroy`, or `solve`.
+Each module has a public struct whose fields are function pointers (`insert`, `pop`, `search`, `free`, …) and a `void *impl` opaque pointer to the internal implementation. A `create_*` factory function allocates the implementation, wires the function pointers, and returns a pointer to the public struct. All operations go through those fields: `self->insert(self, ...)`, `self->search(self, ...)`, `self->free(self)`, and so on.
 
-The second style is the opaque handle with free functions. `graph`, `tree`, `set`, `trie`, and `bloom_filter` use this shape. You construct an object with a free function and keep operating through free functions such as `graph_add_edge`, `tree_search`, or `set_add`.
-
-That split matters because the struct fields in the first group are public API, not private implementation detail. If a page hides that fact, it hides part of the contract.
+The struct fields are public API, not private implementation detail. If a page hides that fact, it hides part of the contract.
 
 ## Module Map
 
@@ -40,17 +38,17 @@ flowchart LR
         S[stack]
         H[heap]
         M[map]
+        ST[set]
+        T[tree]
+        TR[trie]
+        G[graph]
+        BF[bloom_filter]
+        D[deque]
         MX[matrix]
         V[vector]
         SV[solver]
         LP[lp_problem]
-    end
-    subgraph FreeFuncs["Opaque handle + free functions"]
-        G[graph]
-        T[tree]
-        ST[set]
-        TR[trie]
-        BF[bloom_filter]
+        SR[sorter]
     end
 ```
 
@@ -62,9 +60,9 @@ If you store `int *`, `char *`, or application structs inside a list, queue, hea
 
 ## Returned Objects Follow Two Rules
 
-When a call returns a pointer already stored inside the data structure, that pointer is still caller-owned or application-owned. `list->get`, `map->get`, `tree_search`, `tree_min`, `tree_max`, `set_to_list`, and `trie_search` work that way.
+When a call returns a pointer already stored inside the data structure, that pointer is still caller-owned or application-owned. `list->get`, `map->get`, `tree->search`, `tree->min`, `tree->max`, `set->to_list`, and `trie->search` work that way.
 
-When a call allocates a fresh object for the result, that fresh object belongs to the caller. `graph_get_neighbors`, traversal result lists, MST edge lists, `graph_floyd_warshall`, `graph_dijkstra`, `graph_bellman_ford`, `tree_range_query`, `trie_get_words_with_prefix`, matrix operations, and simplex tableaux all follow that rule.
+When a call allocates a fresh object for the result, that fresh object belongs to the caller. `graph->get_neighbors`, traversal result lists, MST edge lists, `graph->floyd_warshall`, `graph->dijkstra`, `graph->bellman_ford`, `tree->range_query`, `trie->get_words_with_prefix`, matrix operations, and simplex tableaux all follow that rule.
 
 ## Concurrency Exists in One Place
 

@@ -10,20 +10,20 @@ The deque constructor is:
 deque *create_deque(int capacity);
 ```
 
-The public API is free-function based:
+The public API is method-table based:
 
-| Function | Meaning |
+| Field | Meaning |
 | --- | --- |
-| `deque_push_front` | inserts one element at the front |
-| `deque_push_back` | inserts one element at the back |
-| `deque_pop_front` | removes and returns the front element or `NULL` |
-| `deque_pop_back` | removes and returns the back element or `NULL` |
-| `deque_peek_front` | returns the front element or `NULL` |
-| `deque_peek_back` | returns the back element or `NULL` |
-| `deque_get` | returns the element at a logical index or `NULL` |
-| `deque_size` | returns the current count |
-| `deque_is_empty` | returns whether the deque is empty |
-| `deque_free` | frees deque storage |
+| `push_front` | inserts one element at the front |
+| `push_back` | inserts one element at the back |
+| `pop_front` | removes and returns the front element or `NULL` |
+| `pop_back` | removes and returns the back element or `NULL` |
+| `peek_front` | returns the front element or `NULL` |
+| `peek_back` | returns the back element or `NULL` |
+| `get` | returns the element at a logical index or `NULL` |
+| `size` | returns the current count |
+| `is_empty` | returns whether the deque is empty |
+| `free` | frees deque storage |
 
 ## Storage Model
 
@@ -37,27 +37,27 @@ That gives 3 properties that matter to callers:
 
 Front and back operations are direct.
 
-Indexed reads through `deque_get` are direct by logical position, not by physical slot.
+Indexed reads through `get` are direct by logical position, not by physical slot.
 
-Wrap-around is an internal detail. The logical order seen by `deque_get`, `peek`, and `pop` stays consistent after wrap-around and after resize.
+Wrap-around is an internal detail. The logical order seen by `get`, `peek`, and `pop` stays consistent after wrap-around and after resize.
 
 ## Boundary Behavior
 
-`deque_pop_front`, `deque_pop_back`, `deque_peek_front`, and `deque_peek_back` return `NULL` when the deque is empty.
+`pop_front`, `pop_back`, `peek_front`, and `peek_back` return `NULL` when the deque is empty.
 
-`deque_get` returns `NULL` for negative indices, indices greater than or equal to the current size, or a `NULL` deque.
+`get` returns `NULL` for negative indices, indices greater than or equal to the current size, or a `NULL` deque.
 
-`deque_size(NULL)` returns `0`.
+`d->size(d)` returns `0` for an empty deque.
 
-`deque_is_empty(NULL)` returns `true`.
+`d->is_empty(d)` returns `true` for an empty deque.
 
-The shipped tests also exercise `NULL` safety for the mutating API. `deque_push_front(NULL, ...)`, `deque_push_back(NULL, ...)`, and `deque_free(NULL)` do not crash.
+The shipped tests also exercise `NULL` safety for the mutating API. `d->push_front(d, ...)`, `d->push_back(d, ...)`, and `d->free(d)` do not crash.
 
 ## Ownership and Cleanup
 
 The deque stores pointers and never frees the pointed-to payloads.
 
-Destroy the deque with `deque_free`. Free user payloads in your own code when your program owns them.
+Destroy the deque with `d->free(d)`. Free user payloads in your own code when your program owns them.
 
 ## When to Prefer a Deque
 
