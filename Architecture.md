@@ -62,7 +62,7 @@ If you store `int *`, `char *`, or application structs inside a list, queue, hea
 
 When a call returns a pointer already stored inside the data structure, that pointer is still caller-owned or application-owned. `list->get`, `map->get`, `tree->search`, `tree->min`, `tree->max`, `set->to_list`, and `trie->search` work that way.
 
-When a call allocates a fresh object for the result, that fresh object belongs to the caller. `graph->get_neighbors`, traversal result lists, MST edge lists, `graph->floyd_warshall`, `graph->dijkstra`, `graph->bellman_ford`, `tree->range_query`, `trie->get_words_with_prefix`, matrix operations, and simplex tableaux all follow that rule.
+When a call allocates a fresh object for the result, that fresh object belongs to the caller. `graph->get_neighbors`, traversal result lists, MST edge lists, `graph->min_path`, `tree->range_query`, `trie->get_words_with_prefix`, matrix operations, and simplex tableaux all follow that rule.
 
 ## Concurrency Exists in One Place
 

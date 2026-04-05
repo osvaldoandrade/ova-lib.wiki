@@ -7,14 +7,25 @@ Read this page when the graph itself is a first-class object in your program and
 The constructor is:
 
 ```c
-graph *create_graph(graph_type type, graph_representation rep);
+graph *create_graph(graph_type type,
+                    graph_representation rep,
+                    graph_traversal_strategy traversal_strategy,
+                    graph_min_path_strategy min_path_strategy);
 ```
 
 `type` chooses directed or undirected semantics. `rep` chooses adjacency lists or an adjacency matrix.
 
+`traversal_strategy` chooses which concrete algorithm powers `traverse`.
+
+`min_path_strategy` chooses which concrete algorithm powers `min_path`.
+
 Use `GRAPH_ADJACENCY_LIST` when the graph is sparse or traversal-heavy.
 
 Use `GRAPH_ADJACENCY_MATRIX` when direct edge lookup matters more than edge-count scaling, or when dense-graph work is the point.
+
+Use `GRAPH_TRAVERSE_BFS` when level order is the point. Use one of the DFS strategies when depth-first visitation is the point and you want that choice fixed in the graph instance.
+
+Use `GRAPH_MIN_PATH_DIJKSTRA` for non-negative edge weights. Use `GRAPH_MIN_PATH_BELLMAN_FORD` when negative edges may exist and you want reachable negative-cycle detection.
 
 ## Graph Model
 
@@ -41,13 +52,11 @@ Edge weights are `double`. Missing edges are represented internally by `GRAPH_NO
 
 `get_neighbors` returns a list container even when the vertex is missing. In that case the list is empty.
 
-## Traversal and Topology
+## Traversal Strategy and Topology
 
 | Function | Result shape | Notes |
 | --- | --- | --- |
-| `bfs` | list of vertex ids | invalid start vertex returns an empty list |
-| `dfs_iterative` | list of vertex ids | invalid start vertex returns an empty list |
-| `dfs_recursive` | list of vertex ids | invalid start vertex returns an empty list |
+| `traverse` | list of vertex ids | invalid start vertex returns an empty list; the visit order comes from the graph's configured traversal strategy |
 | `topological_sort` | list of vertex ids or `NULL` | returns `NULL` on cyclic directed graphs |
 | `connected_components` | outer list of inner vertex-id lists | use for undirected connectivity |
 | `strongly_connected_components` | outer list of inner vertex-id lists | for directed graphs |
@@ -55,15 +64,17 @@ Edge weights are `double`. Missing edges are represented internally by `GRAPH_NO
 
 Traversal result lists contain graph-owned `int *` vertex-id pointers. Free the list container. Do not free the integers inside it.
 
-## Shortest Paths
+The traversal strategy is fixed per graph instance. If you need both BFS and DFS over the same structure, create two graph instances with different traversal strategies or rebuild the graph in the second configuration.
+
+## Single-Source Minimum Path
 
 | Function | Return contract | Caller cleanup |
 | --- | --- | --- |
-| `dijkstra` | returns `1` on success, `0` on failure | free the returned `vector` |
-| `bellman_ford` | returns `1` on success, `0` on failure or reachable negative cycle | free the returned `vector` if one is produced |
-| `floyd_warshall` | returns `matrix *` or `NULL` | free the returned `matrix` |
+| `min_path` | returns `1` on success, `0` on failure | free the returned `vector` if one is produced |
 
-The shortest-path functions size the returned distance storage to the graph vertex capacity, not only to the count of present vertices. Missing or unreachable vertices therefore still occupy slots in the result.
+`min_path` uses the graph's configured shortest-path strategy. With `GRAPH_MIN_PATH_DIJKSTRA`, `min_path` returns `0` on invalid input or allocation failure. With `GRAPH_MIN_PATH_BELLMAN_FORD`, `min_path` also returns `0` when it finds a reachable negative cycle.
+
+The returned distance storage is sized to the graph vertex capacity, not only to the count of present vertices. Missing or unreachable vertices therefore still occupy slots in the result.
 
 ## Minimum Spanning Trees
 
@@ -83,6 +94,13 @@ flowchart LR
     G --> R{graph_representation}
     R --> AL[GRAPH_ADJACENCY_LIST]
     R --> AM[GRAPH_ADJACENCY_MATRIX]
+    G --> TS{graph_traversal_strategy}
+    TS --> BFS[GRAPH_TRAVERSE_BFS]
+    TS --> DFI[GRAPH_TRAVERSE_DFS_ITERATIVE]
+    TS --> DFR[GRAPH_TRAVERSE_DFS_RECURSIVE]
+    G --> PS{graph_min_path_strategy}
+    PS --> DIJ[GRAPH_MIN_PATH_DIJKSTRA]
+    PS --> BF[GRAPH_MIN_PATH_BELLMAN_FORD]
 ```
 
 ## Example
@@ -91,12 +109,15 @@ flowchart LR
 #include "graph.h"
 
 int main(void) {
-    graph *g = create_graph(GRAPH_DIRECTED, GRAPH_ADJACENCY_LIST);
+    graph *g = create_graph(GRAPH_DIRECTED,
+                            GRAPH_ADJACENCY_LIST,
+                            GRAPH_TRAVERSE_BFS,
+                            GRAPH_MIN_PATH_DIJKSTRA);
     vector *dist = NULL;
 
     g->add_edge(g, 0, 1, 1.0);
     g->add_edge(g, 1, 2, 2.0);
-    g->dijkstra(g, 0, &dist);
+    g->min_path(g, 0, &dist);
 
     double d = dist ? dist->get(dist, 2) : -1.0;
     if (dist) {
@@ -111,7 +132,7 @@ int main(void) {
 
 Destroy the graph with `g->free(g)`.
 
-Destroy neighbor lists, traversal lists, component lists, SCC lists, MST edge lists, Floyd-Warshall matrices, and distance vectors on the caller side.
+Destroy neighbor lists, traversal lists, component lists, SCC lists, MST edge lists, and distance vectors on the caller side.
 
 The graph object frees its own adjacency storage and its own vertex-id pointers.
 
